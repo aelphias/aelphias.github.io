@@ -3,29 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="color-scheme" content="light dark">
 <meta name="description" content="Igor Mitchell, DevOps Lead. Production infrastructure for AI products.">
 <title>Igor Mitchell, DevOps Lead</title>
+<link rel="preload" href="golos-text.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="theme.js"></script>
+<script src="email.js" defer></script>
 </head>
 <body>
+<nav class="bar">
+<a href="./" aria-current="page">Home</a>
+<a href="work.html">Work</a>
+<button id="theme" type="button" hidden>Light theme</button>
+</nav>
+
+<main>
+<header class="intro">
 <h1>Igor Mitchell</h1>
 <p>DevOps Lead. I build and run production infrastructure for AI products.</p>
+</header>
+
+<ol class="career" aria-label="Career, oldest first">
+<li style="--months: 23"><strong>Sber</strong> Python and DevOps, from 2021</li>
+<li style="--months: 12"><strong>PSB</strong> DevOps, from 2022</li>
+<li style="--months: 20"><strong>Innoview Limited</strong> DevOps, from 2023</li>
+<li style="--months: 17"><strong>Sber</strong> DevOps, now Lead, from 2025</li>
+</ol>
+
+<div class="facts">
+<section>
+<h2>Tools</h2>
 <p>Kubernetes, OpenShift, Helm, GitLab CI, Terraform, Ansible, Prometheus, Python.</p>
-
-<h2>Work</h2>
-<ul>
-<li>Sber, DevOps Lead (previously DevOps Engineer), 2025 – present</li>
-<li>Innoview Limited, DevOps Engineer, 2023 – 2025</li>
-<li>Promsvyazbank, DevOps Engineer, 2022 – 2023</li>
-<li>Sber, Python Developer / DevOps, 2021 – 2022</li>
-</ul>
-
+</section>
+<section>
 <h2>Contact</h2>
-<p>
-<a href="https://t.me/Igor_Mitchell">Telegram</a>,
-<a href="mailto:igormitchell@pm.me">igormitchell@pm.me</a>,
-<a href="https://linkedin.com/in/igormitchell">LinkedIn</a>
-</p>
+<p><a href="https://t.me/Igor_Mitchell">Telegram</a>, <a href="https://linkedin.com/in/igormitchell">LinkedIn</a><span id="email" hidden>, <button class="link" type="button">show email</button></span></p>
 <p>Moscow. Open to remote work and relocation.</p>
+</section>
+</div>
+</main>
 </body>
 </html>
