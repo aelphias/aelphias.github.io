@@ -17,7 +17,7 @@ html{scroll-behavior:smooth;scroll-padding-top:16px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
 .band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,18px,calc(50vw - 600px))}
 h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
-h1{font-size:clamp(36px,4.6vw,56px);line-height:1.04;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,80px);line-height:1.04;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
 h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
 h3{font-size:22px;line-height:1.25;font-weight:700}
 p{max-width:62ch}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
@@ -62,15 +62,15 @@ footer :focus-visible{outline-color:currentColor}
 <header class="band hero" id="top">
 <nav aria-label="Main"><a href="#top">Igor Mitchell</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
 <div class="top"><div>
-<h1>I build infrastructure that stays up when part of it goes down</h1>
-<p>I’m a DevOps Lead working with Kubernetes and private clouds. I set up infrastructure for products, take it to production and look after it once people depend on it.</p>
+<h1>Try to take this app down</h1>
+<p>I’m Igor, a DevOps Lead. Keeping apps up is my job: I work with Kubernetes and private clouds, set up infrastructure for products, take it to production and look after it.</p>
 <div class="go"><a class="btn" href="https://t.me/Igor_Mitchell">Message me on Telegram</a><a href="#tools">See what I work with</a></div>
 </div>
 <div role="group" aria-label="Interactive diagram of an application spread across three availability zones">
 <div class="lb">Load balancer</div>
 <svg id="wires" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"></svg>
 <div id="zones"></div>
-<p id="say" aria-live="polite">Switch off a zone and see what happens to the application. This is a simplified model.</p>
+<p id="say" aria-live="polite">Switch off a zone and watch the traffic move. This is a simplified model.</p>
 </div></div>
 </header>
 <main>
