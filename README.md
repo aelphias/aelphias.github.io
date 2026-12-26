@@ -1,5 +1,8 @@
 # Igor Mitchell
 
-Source of [aelphias.github.io](https://aelphias.github.io): one HTML page with its styles and script inside. No build step.
+Source of [aelphias.github.io](https://aelphias.github.io). No build step.
 
-The Golos Text font is under the license in `golos-text-LICENSE.txt`.
+- `index.html`: the light page, under 2 KB compressed, one request.
+- `demo.html`: the interactive version, with the Golos Text font.
+
+The font is under the license in `golos-text-LICENSE.txt`.

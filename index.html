@@ -1,120 +1,51 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8">
-<title>Igor Mitchell</title>
-<meta name="claude:search" content="Personal website of a DevOps lead: an online business card in one page. An interactive diagram lets visitors switch off availability zones and watch traffic move. Below it are tools, a short background and contacts. Marigold yellow and plum, bold sans-serif type.">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Igor Mitchell, DevOps Lead</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Igor Mitchell, DevOps Lead. Kubernetes, OpenShift, Helm and GitLab CI.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23ffc52e'/%3E%3Cpath d='M5 7h6v18H5zM13 7h6v18h-6zM21 7h6v18h-6z' fill='%232c1038'/%3E%3C/svg%3E">
-<link rel="preload" href="golos-text.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:"Golos Text";src:url(golos-text.woff2) format("woff2");font-weight:400 900;font-display:swap}
-:root{color-scheme:light dark;
---field:light-dark(#ffc52e,#34123f);--bg:light-dark(#fff,#1e0927);--ink:light-dark(#2c1038,#fdeecb);
---deep:light-dark(#2c1038,#ffc52e);--ondeep:light-dark(#fff4d6,#2c1038);--zone:light-dark(#fff,#4d2159);--web:light-dark(#3150f5,#ffc52e);--api:light-dark(#2c1038,#ff9db0);--off:light-dark(#e2402f,#ff7a68)}
+@view-transition{navigation:auto}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1e0927);--ink:light-dark(#2c1038,#fdeecb);--line:light-dark(#d9d0dd,#4b2f56)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:16px}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Golos Text",system-ui,sans-serif;overflow-x:clip}
-.band{padding-block:clamp(48px,7vw,96px);padding-inline:max(5vw,18px,calc(50vw - 600px))}
-h1,h2,h3,p,ul,dl,dd{margin:0}ul{padding:0;list-style:none}
-h1{font-size:clamp(44px,6.4vw,80px);line-height:1.04;font-weight:800;letter-spacing:-.025em;text-wrap:balance}
-h2{font-size:clamp(30px,3.6vw,44px);line-height:1.08;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
-h3{font-size:22px;line-height:1.25;font-weight:700}
-p{max-width:62ch}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--web);outline-offset:3px}
-.hero{background:var(--field);padding-top:0}
-nav{display:flex;flex-wrap:wrap;gap:0 26px;align-items:center;padding-block:14px;margin-bottom:clamp(20px,4vw,56px)}
-nav a{padding:10px 0;text-decoration:none;font-weight:500}nav a:hover{text-decoration:underline}nav a:first-child{font-weight:800;font-size:20px;margin-right:auto}
-.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:clamp(28px,5vw,72px);align-items:center}
-.top p{font-size:19px;margin-top:22px;max-width:44ch}
-.go{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:30px}
-.btn{background:var(--deep);color:var(--ondeep);text-decoration:none;font-weight:700;padding:13px 22px;border-radius:8px}
-/* the cluster */
-.lb{background:var(--deep);color:var(--ondeep);font-weight:700;text-align:center;padding:11px;border-radius:8px}
-#wires{display:block;width:100%;height:64px;overflow:visible}
-#wires path{fill:none;stroke:var(--ink);stroke-width:3;stroke-dasharray:3 11;stroke-linecap:round;animation:run .7s linear infinite}
-#wires path.x{stroke:var(--off);animation:none;opacity:.45;stroke-width:2}
-@keyframes run{to{stroke-dashoffset:-14}}
-#zones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-#zones button{font:inherit;color:inherit;background:var(--zone);border:0;border-radius:8px;padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:12px;min-height:278px;transition:background .25s}
-#zones b{font-weight:700}#zones small{margin-top:auto;font-size:14px;text-decoration:underline;text-underline-offset:.2em}
-.pods{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.pods i{font-style:normal;font-weight:500;font-size:14px;color:var(--zone);background:var(--api);border-radius:5px;height:42px;display:grid;place-items:center;animation:pop .35s both}
-.pods i.w{background:var(--web)}
-@keyframes pop{from{transform:scale(.4);opacity:0}}
-#zones .down{background:transparent;box-shadow:inset 0 0 0 2px var(--off)}
-#zones .down .pods{display:none}
-#say{margin-top:14px;font-size:16px;min-height:3.1em;max-width:none}
-.tools{background:var(--bg)}
-dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px clamp(24px,4vw,56px);margin-top:36px}
-dt{font-weight:700;font-size:20px;margin-bottom:6px}
-.me{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:24px clamp(28px,5vw,72px)}
-.me{background:var(--field)}.me p{font-size:19px}.me p+p,footer p{margin-top:16px}
-footer{background:var(--deep);color:var(--ondeep)}
-footer ul{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:28px;font-size:clamp(19px,2vw,24px);font-weight:700}
-footer button{font:inherit;color:inherit;background:none;border:0;padding:8px 0;cursor:pointer;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.2em}
-footer a{display:inline-block;padding-block:8px;overflow-wrap:anywhere}
-footer :focus-visible{outline-color:currentColor}
-@media(max-width:860px){.top,.me{grid-template-columns:minmax(0,1fr)}dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:560px){nav a:first-child{width:100%}nav{gap:0 22px}dl{grid-template-columns:minmax(0,1fr)}#zones{gap:8px}#zones button{padding:10px;min-height:250px}.pods{gap:5px}.pods i{font-size:13px}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
-</style></head><body>
-<header class="band hero" id="top">
-<nav aria-label="Main"><a href="#top">Igor Mitchell</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
-<div class="top"><div>
-<h1>Try to take this app down</h1>
-<p>I’m Igor, a DevOps Lead. Keeping apps up is my job: I work with Kubernetes and private clouds, set up infrastructure for products, take it to production and look after it.</p>
-<div class="go"><a class="btn" href="https://www.linkedin.com/in/igormitchell">Message me on LinkedIn</a><a href="#tools">See what I work with</a></div>
-</div>
-<div role="group" aria-label="Interactive diagram of an application spread across three availability zones">
-<div class="lb">Load balancer</div>
-<svg id="wires" viewBox="0 0 300 64" preserveAspectRatio="none" aria-hidden="true"></svg>
-<div id="zones"></div>
-<p id="say" aria-live="polite">Switch off a zone and watch the traffic move. This is a simplified model.</p>
-</div></div>
-</header>
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:720px;padding:28px 20px;background:var(--bg);color:var(--ink);font:17px/1.45 system-ui,sans-serif}
+h1{margin:0;font-size:30px;line-height:1.15;letter-spacing:-.01em;text-wrap:balance}
+p{margin:8px 0 0}
+a,button{color:inherit;text-underline-offset:.2em}
+button{font:inherit;padding:0;border:0;background:none;text-decoration:underline;cursor:pointer}
+:focus-visible{outline:3px solid #3150f5;outline-offset:3px}
+dl{margin:20px 0;border-bottom:1px solid var(--line)}
+dl div{display:grid;grid-template-columns:150px 1fr;gap:0 16px;padding:7px 0;border-top:1px solid var(--line)}
+dt{font-weight:700}dd{margin:0}
+.c{display:flex;flex-wrap:wrap;gap:4px 22px}
+.c>*{padding:6px 0}
+.demo{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin-top:18px}
+.demo a{padding:10px 16px;border-radius:6px;background:#ffc52e;color:#2c1038;font-weight:700;text-decoration:none}
+@media(max-width:480px){dl div{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
 <main>
-<section class="band tools" id="tools">
-<h2>What I work with</h2>
+<h1>Igor Mitchell, DevOps Lead</h1>
+<p>I work with Kubernetes and private clouds: I set up infrastructure for products, take it to production and look after it. Most of my experience is in large banks. I lead DevOps engineers and stay hands-on.</p>
 <dl>
 <div><dt>Platforms</dt><dd>Kubernetes, OpenShift and OKD, Helm, Docker, Podman, Istio, Linux</dd></div>
 <div><dt>Delivery</dt><dd>GitLab CI, Jenkins, Nexus, Git</dd></div>
 <div><dt>Network</dt><dd>HAProxy, Ingress, load balancing, DNS, TLS</dd></div>
-<div><dt>Configuration and secrets</dt><dd>Terraform, Ansible, HashiCorp Vault</dd></div>
+<div><dt>Configuration</dt><dd>Terraform, Ansible, HashiCorp Vault</dd></div>
 <div><dt>Monitoring</dt><dd>VictoriaMetrics, Prometheus, Grafana, ELK, Zabbix, Sentry</dd></div>
 <div><dt>Data and code</dt><dd>PostgreSQL, Kafka, Redis, S3 storage, Bash, Python</dd></div>
-</dl></section>
-<section class="band me" id="about">
-<h2>Infrastructure for large banks</h2>
-<div><p>Most of my experience is in large banks, where infrastructure has to meet strict security and reliability requirements.</p>
-<p>I came to DevOps from Python development. Now I lead DevOps engineers and stay hands-on.</p>
-<p>I speak English, Russian and French.</p></div>
-</section></main>
-<footer class="band" id="contact"><h2>Get in touch</h2>
-<p>My full work history is on LinkedIn.</p>
-<ul><li><a href="https://www.linkedin.com/in/igormitchell">LinkedIn</a></li><li id="email" hidden><button type="button">Show email</button></li><li><a href="https://t.me/Igor_Mitchell">Telegram</a></li></ul></footer>
-<script>{
-const N=['A','B','C'],up=[1,1,1],$=i=>document.getElementById(i);let moved=true,t;
-const list=a=>a.length>1?a.slice(0,-1).join(', ')+' and '+a.at(-1):a[0];
-$('zones').innerHTML=N.map((n,i)=>`<button type="button" data-i="${i}"><b>Zone ${n}</b><span class="pods"></span><small></small></button>`).join('');
-const Z=[...$('zones').children],had=['','',''];
-function draw(){
- const live=up.filter(Boolean).length,per=moved&&live?12/live:4;
- $('wires').innerHTML=N.map((_,i)=>`<path vector-effect="non-scaling-stroke" class="${up[i]?'':'x'}" d="M150 2C150 40 ${50+i*100} 20 ${50+i*100} 62"/>`).join('');
- Z.forEach((z,i)=>{z.className=up[i]?'':'down';z.setAttribute('aria-pressed',!up[i]);z.lastChild.textContent=up[i]?'Switch off':'Switch on';
-  const p=z.children[1],n=up[i]?Math.min(per,8):0;
-  while(p.children.length>n)p.lastChild.remove();
-  while(p.children.length<n){const e=document.createElement('i'),w=p.children.length%2==0;e.textContent=w?'web':'api';if(w)e.className='w';p.append(e)}})}
-$('zones').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;up[i]^=1;clearTimeout(t);
- const L=N.filter((_,k)=>up[k]),D=N.filter((_,k)=>!up[k]);
- if(!D.length){moved=true;draw();$('say').textContent='All three zones are back and the load is even again.';return}
- if(!L.length){draw();$('say').textContent='Every zone is down, so the application is too. Now I would be restoring service, then writing the postmortem.';return}
- moved=false;draw();
- const z=L.length>1?`Zones ${list(L)} take`:`Zone ${L[0]} takes`;
- $('say').textContent=`${z} all the traffic. The application is still up.`;
- t=setTimeout(()=>{moved=true;draw();$('say').textContent=`${z} all the traffic, and Kubernetes has started replacement pods there${L.length<2?', as many as fit':''}.`},1100)};
-draw();
+<div><dt>Languages</dt><dd>English, Russian, French</dd></div>
+</dl>
+<div class="c"><a href="https://www.linkedin.com/in/igormitchell">Message me on LinkedIn</a><button id="email" type="button" hidden>Show email</button><a href="https://t.me/Igor_Mitchell">Telegram</a></div>
+<div class="demo"><a href="demo.html">Try to take an app down</a><span>This page is 1.8 KB. The interactive one is 42 KB.</span></div>
+</main>
+<script>
 // The address is assembled on click, so simple address collectors don't find it.
-$('email').hidden=false;
-$('email').firstChild.onclick=e=>{const a=document.createElement('a'),m=atob([...'l1mLtBHQsxWZoNGdp1mcvdWa'].reverse().join(''));a.href='mailto:'+m;a.textContent=m;e.target.replaceWith(a);a.focus()}}</script>
-</body></html>
+{const b=document.getElementById('email');b.hidden=false;b.onclick=()=>{const a=document.createElement('a'),m=atob([...'l1mLtBHQsxWZoNGdp1mcvdWa'].reverse().join(''));a.href='mailto:'+m;a.textContent=m;b.replaceWith(a);a.focus()}}
+</script>
+</body>
+</html>
